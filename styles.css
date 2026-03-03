@@ -1348,3 +1348,213 @@ footer::before {
         font-size: 1rem;
     }
 }
+/* কার্যনির্বাহী কমিটি সেকশন */
+.committee-section {
+    margin-top: 5rem;
+    padding: 2rem 0;
+}
+
+.committee-title {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--warning);
+    font-family: var(--font-bengali);
+    text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    animation: glow 2s ease-in-out infinite;
+}
+
+.committee-subtitle {
+    text-align: center;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 3rem;
+    font-size: 1.1rem;
+    font-family: var(--font-bengali);
+}
+
+.committee-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.committee-card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: all 0.4s ease;
+    position: relative;
+    animation: cardAppear 0.6s ease-out;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.committee-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(231, 76, 60, 0.3);
+    border-color: var(--secondary);
+}
+
+.committee-img-container {
+    position: relative;
+    overflow: hidden;
+    height: 250px;
+}
+
+.committee-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.committee-card:hover .committee-img {
+    transform: scale(1.1);
+}
+
+.committee-social {
+    position: absolute;
+    bottom: -50px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    transition: bottom 0.4s ease;
+}
+
+.committee-card:hover .committee-social {
+    bottom: 0;
+}
+
+.committee-social a {
+    color: white;
+    font-size: 1.2rem;
+    width: 40px;
+    height: 40px;
+    background: var(--secondary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.committee-social a:hover {
+    transform: translateY(-3px) scale(1.1);
+    background: var(--warning);
+}
+
+.committee-info {
+    padding: 1.5rem;
+    text-align: center;
+    position: relative;
+}
+
+.committee-badge {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gradient1);
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: var(--font-bengali);
+    box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+    white-space: nowrap;
+    animation: badgePulse 2s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+    0%, 100% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(1.05); }
+}
+
+.committee-info h4 {
+    font-size: 1.3rem;
+    margin: 1.5rem 0 0.3rem;
+    color: white;
+    font-family: var(--font-bengali);
+    font-weight: 700;
+}
+
+.committee-name-en {
+    font-size: 0.9rem;
+    color: var(--warning);
+    margin-bottom: 0.8rem;
+    font-style: italic;
+}
+
+.committee-village, .committee-institution {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-bengali);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.committee-village i, .committee-institution i {
+    color: var(--secondary);
+    font-size: 1rem;
+}
+
+/* গ্রিডের প্রতিটি কার্ডের জন্য আলাদা অ্যানিমেশন ডিলে */
+.committee-card:nth-child(1) { animation-delay: 0.1s; }
+.committee-card:nth-child(2) { animation-delay: 0.2s; }
+.committee-card:nth-child(3) { animation-delay: 0.3s; }
+.committee-card:nth-child(4) { animation-delay: 0.4s; }
+.committee-card:nth-child(5) { animation-delay: 0.5s; }
+.committee-card:nth-child(6) { animation-delay: 0.6s; }
+.committee-card:nth-child(7) { animation-delay: 0.7s; }
+
+/* রেসপনসিভ ডিজাইন */
+@media (max-width: 768px) {
+    .committee-title {
+        font-size: 1.8rem;
+    }
+    
+    .committee-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .committee-badge {
+        font-size: 0.8rem;
+        padding: 0.4rem 1rem;
+    }
+    
+    .committee-info h4 {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .committee-img-container {
+        height: 200px;
+    }
+    
+    .committee-info {
+        padding: 1.2rem;
+    }
+}
